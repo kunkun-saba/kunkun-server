@@ -431,6 +431,19 @@ main{padding-top:calc(var(--header-h) + 38px)}
 @media (prefers-reduced-motion: reduce){
   body::before{animation:none}
 }
+
+/* ===== v14: パーティーモード（星ボタン） ===== */
+#partyBtn svg{fill:#ffd94d}
+html.party #partyBtn{animation:partyGlow 1s linear infinite}
+@keyframes partyGlow{0%{box-shadow:0 0 0 2px #ff5f57,0 0 18px #ff5f57}25%{box-shadow:0 0 0 2px #febc2e,0 0 18px #febc2e}50%{box-shadow:0 0 0 2px #28c840,0 0 18px #28c840}75%{box-shadow:0 0 0 2px #4da3ff,0 0 18px #4da3ff}100%{box-shadow:0 0 0 2px #ff5f57,0 0 18px #ff5f57}}
+#partyTint{position:fixed;inset:0;z-index:9990;pointer-events:none;opacity:0;background:linear-gradient(120deg,#ff004c,#ff8a00,#ffee00,#00c853,#0091ea,#aa00ff,#ff004c);background-size:300% 300%}
+#strobeOverlay{position:fixed;inset:0;z-index:9991;pointer-events:none;background:#fff;opacity:0}
+html.party #partyTint{opacity:.30;animation:partyTintMove 3s linear infinite}
+html.party #strobeOverlay{animation:partyStrobe .5s steps(1,end) infinite}
+html.party header,html.party main,html.party #drawerWrap,html.party #dialog,html.party #toast,html.party #zoomView,html.party #toTop{animation:partyHue 3s linear infinite}
+@keyframes partyTintMove{0%{background-position:0% 50%;filter:hue-rotate(0deg)}50%{background-position:100% 50%}100%{background-position:0% 50%;filter:hue-rotate(360deg)}}
+@keyframes partyStrobe{0%{opacity:.45}50%,100%{opacity:0}}
+@keyframes partyHue{from{filter:hue-rotate(0deg)}to{filter:hue-rotate(360deg)}}
 </style>
 </head>
 <body>
@@ -459,6 +472,7 @@ main{padding-top:calc(var(--header-h) + 38px)}
     <div class="hicon" id="headIcon"></div>
     <div class="htitle"><b>クンクン鯖</b><span>Discord コミュニティサーバー</span></div>
     <div class="hsp"></div>
+    <button class="hbtn press" id="partyBtn" aria-label="パーティーモード" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg></button>
     
   </div>
 </header>
@@ -1141,6 +1155,18 @@ renderLike();
       if(closed){ ul.style.maxHeight = ul.scrollHeight + 'px'; requestAnimationFrame(function(){ ul.style.maxHeight = '0px'; }); }
       else { ul.style.maxHeight = ul.scrollHeight + 'px'; setTimeout(function(){ ul.style.maxHeight = ''; }, 380); }
     });
+  });
+})();
+</script>
+<div id="partyTint"></div>
+<div id="strobeOverlay"></div>
+<script>
+(function(){
+  var btn = document.getElementById('partyBtn');
+  if(!btn) return;
+  btn.addEventListener('click', function(){
+    var on = document.documentElement.classList.toggle('party');
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
   });
 })();
 </script>
