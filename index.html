@@ -468,9 +468,33 @@ html.party header,html.party main,html.party #drawerWrap,html.party #dialog,html
 .xmas-hat{position:absolute;width:66px;top:-20px;left:-16px;transform:rotate(-16deg);z-index:3;pointer-events:none;filter:drop-shadow(0 4px 8px rgba(0,0,0,.4))}
 #xmasSnow{position:fixed;inset:0;z-index:9990;pointer-events:none}
 @media (prefers-reduced-motion: reduce){.xb{animation:none}#heroTitle{animation:none}}
+
+/* ===== v18: クリスマス増量（色照明・ツリー・リース・カウントダウン） ===== */
+#xmasTint{position:fixed;inset:0;z-index:55;pointer-events:none;background:radial-gradient(620px circle at 6% -2%,rgba(224,38,44,.14),transparent 60%),radial-gradient(760px circle at 97% 102%,rgba(31,178,90,.13),transparent 60%),radial-gradient(520px circle at 92% 4%,rgba(255,211,77,.09),transparent 60%);animation:xtint 6s ease-in-out infinite alternate}
+@keyframes xtint{from{opacity:.72}to{opacity:1}}
+.xmas-candy{position:fixed;top:0;left:0;right:0;height:6px;z-index:70;background:repeating-linear-gradient(45deg,#d42426 0 14px,#ffffff 14px 28px);box-shadow:0 1px 8px rgba(0,0,0,.45)}
+.secTitle::before{content:"";display:inline-block;width:19px;height:19px;margin-right:9px;vertical-align:-2px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23ffd34d' d='M12 1.8l3.1 6.9 7.5.7-5.6 5 1.6 7.4L12 18l-6.6 3.8L7 14.4 1.4 9.4l7.5-.7z'/%3E%3C/svg%3E") center/contain no-repeat;filter:drop-shadow(0 0 6px rgba(255,211,77,.7))}
+.ownerCard{position:relative}
+.ownerCard::after{content:"";position:absolute;top:-16px;right:-8px;width:56px;height:56px;transform:rotate(10deg);pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cg fill='%231f9d4d'%3E%3Ccircle cx='32' cy='10' r='7.5'/%3E%3Ccircle cx='51' cy='19' r='7.5'/%3E%3Ccircle cx='54' cy='38' r='7.5'/%3E%3Ccircle cx='43' cy='52' r='7.5'/%3E%3Ccircle cx='21' cy='52' r='7.5'/%3E%3Ccircle cx='10' cy='38' r='7.5'/%3E%3Ccircle cx='13' cy='19' r='7.5'/%3E%3C/g%3E%3Cg fill='%23177a3c'%3E%3Ccircle cx='40' cy='13' r='5'/%3E%3Ccircle cx='53' cy='29' r='5'/%3E%3Ccircle cx='32' cy='55' r='5'/%3E%3Ccircle cx='11' cy='29' r='5'/%3E%3C/g%3E%3Cg fill='%23e0262c'%3E%3Ccircle cx='45' cy='16' r='3.1'/%3E%3Ccircle cx='55' cy='33' r='3.1'/%3E%3Ccircle cx='38' cy='53' r='3.1'/%3E%3Ccircle cx='17' cy='46' r='3.1'/%3E%3Ccircle cx='14' cy='24' r='3.1'/%3E%3C/g%3E%3Cg fill='%23ffd34d'%3E%3Cpath d='M32 47l-7 6 4 1 3-3 3 3 4-1z'/%3E%3Ccircle cx='32' cy='49' r='2.6'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;filter:drop-shadow(0 3px 6px rgba(0,0,0,.4))}
+.xmas-count{display:inline-block;margin-top:14px;font-size:13px;font-weight:700;letter-spacing:.14em;color:#ffe9b8;border:1.5px solid rgba(255,211,77,.55);border-radius:999px;padding:7px 18px;background:rgba(212,36,38,.14);box-shadow:0 0 18px rgba(224,38,44,.25)}
+.xmas-ring{position:absolute;inset:-17px;z-index:2;pointer-events:none;animation:xringspin 26s linear infinite}
+@keyframes xringspin{to{transform:rotate(360deg)}}
+.xmas-ring i{position:absolute;width:9px;height:9px;border-radius:50%;transform:translate(-50%,-50%)}
+.xmas-gifts{display:flex;gap:16px;justify-content:center;align-items:flex-end;margin-top:20px}
+.xmas-gift{width:46px;filter:drop-shadow(0 5px 8px rgba(0,0,0,.35))}
+.xmas-tree{width:92px;filter:drop-shadow(0 8px 14px rgba(0,0,0,.4))}
+.xmas-tree .orn{animation:xtw 2.4s ease-in-out infinite}
+.heroTrees{position:absolute;left:0;right:0;bottom:2px;display:flex;justify-content:space-between;padding:0 12px;pointer-events:none;z-index:1}
+.heroTrees .xmas-tree{width:clamp(64px,13vw,120px)}
+.xmas-foot-trees{display:flex;gap:20px;justify-content:center;margin-bottom:12px}
+.xmas-foot-trees .xmas-tree{width:64px}
+#xmasSnow2{position:fixed;inset:0;z-index:9991;pointer-events:none}
+@media (prefers-reduced-motion: reduce){.xmas-ring{animation:none}#xmasTint{animation:none}.xmas-tree .orn{animation:none}}
 </style>
 </head>
 <body>
+<div class="xmas-candy" aria-hidden="true"></div>
+<div id="xmasTint" aria-hidden="true"></div>
 <div id="loadBar"></div>
 
 <!-- スプラッシュ: スケルトン → 完了チェック → クロスフェード -->
@@ -508,11 +532,12 @@ html.party header,html.party main,html.party #drawerWrap,html.party #dialog,html
     <div class="heroIconWrap">
       <span class="ring"></span><span class="ring r2"></span>
       <span class="orbit"><i></i><i></i></span>
-      <div class="bigicon" id="heroIcon" title="タップで拡大"></div><svg class="xmas-hat" viewBox="0 0 100 78" aria-hidden="true"><path d="M22 58 C30 30 52 13 74 15 C85 16 91 25 89 35 C87 44 79 48 70 44 C56 37 48 40 38 50 C32 56 28 60 22 58 Z" fill="#d42426"/><rect x="13" y="53" width="74" height="15" rx="7.5" fill="#ffffff"/><circle cx="87" cy="41" r="9.5" fill="#ffffff"/></svg>
+      <span class="xmas-ring" id="xmasRing" aria-hidden="true"></span><div class="bigicon" id="heroIcon" title="タップで拡大"></div><svg class="xmas-hat" viewBox="0 0 100 78" aria-hidden="true"><path d="M22 58 C30 30 52 13 74 15 C85 16 91 25 89 35 C87 44 79 48 70 44 C56 37 48 40 38 50 C32 56 28 60 22 58 Z" fill="#d42426"/><rect x="13" y="53" width="74" height="15" rx="7.5" fill="#ffffff"/><circle cx="87" cy="41" r="9.5" fill="#ffffff"/></svg>
     </div>
     <h1 id="heroTitle">クンクン鯖</h1>
     <p class="sub fr" id="heroSub">だれでも気軽に寄れる、まったり交流サーバー。<br>雑談・ゲーム・ボイスチャット、好きな距離感でどうぞ。</p>
     <div class="xmas-msg">MERRY CHRISTMAS</div>
+    <div><span class="xmas-count" id="xmasCount"></span></div>
     <div class="stats">
       <div class="stat rv"><b><span class="cnt" data-count="47">0</span>人</b><span>メンバー</span></div>
       <div class="stat rv"><b><span class="wave"><i></i><i></i><i></i><i></i><i></i></span><span class="cnt" data-count="21">0</span>人</b><span>オンライン（12/02時点）</span></div>
@@ -524,6 +549,33 @@ html.party header,html.party main,html.party #drawerWrap,html.party #dialog,html
     <br>
     <button class="subbtn" id="shareBtn">招待リンクを共有する</button>
 
+    <div class="heroTrees" aria-hidden="true"><svg class="xmas-tree" viewBox="0 0 120 172" aria-hidden="true">
+  <path d="M60 2l3.4 7.4 8.1.7-6.1 5.4 1.8 7.9L60 19l-7.2 4.4 1.8-7.9-6.1-5.4 8.1-.7z" fill="#ffd34d" class="orn"/>
+  <polygon points="60,16 80,46 64,46 88,76 70,76 94,110 26,110 50,76 32,76 56,46 40,46" fill="#1e9e4f"/>
+  <polygon points="60,16 80,46 64,46 88,76 70,76 94,110 60,110" fill="#177a3c" opacity=".55"/>
+  <path d="M38 58 Q60 70 82 58" stroke="#ffd34d" stroke-width="2.4" fill="none" stroke-dasharray="5 4"/>
+  <path d="M32 88 Q60 102 88 88" stroke="#ffd34d" stroke-width="2.4" fill="none" stroke-dasharray="5 4"/>
+  <circle cx="52" cy="52" r="4.4" fill="#ff5252" class="orn"/>
+  <circle cx="70" cy="66" r="4.4" fill="#4dc3ff" class="orn" style="animation-delay:-.7s"/>
+  <circle cx="46" cy="80" r="4.4" fill="#ffd34d" class="orn" style="animation-delay:-1.3s"/>
+  <circle cx="66" cy="94" r="4.4" fill="#ff7ad9" class="orn" style="animation-delay:-.4s"/>
+  <circle cx="56" cy="100" r="4" fill="#ff5252" class="orn" style="animation-delay:-1.8s"/>
+  <rect x="53" y="110" width="14" height="15" rx="2" fill="#7a4a21"/>
+  <rect x="38" y="125" width="44" height="10" rx="3" fill="#123f24"/>
+</svg><svg class="xmas-tree" viewBox="0 0 120 172" aria-hidden="true">
+  <path d="M60 2l3.4 7.4 8.1.7-6.1 5.4 1.8 7.9L60 19l-7.2 4.4 1.8-7.9-6.1-5.4 8.1-.7z" fill="#ffd34d" class="orn"/>
+  <polygon points="60,16 80,46 64,46 88,76 70,76 94,110 26,110 50,76 32,76 56,46 40,46" fill="#1e9e4f"/>
+  <polygon points="60,16 80,46 64,46 88,76 70,76 94,110 60,110" fill="#177a3c" opacity=".55"/>
+  <path d="M38 58 Q60 70 82 58" stroke="#ffd34d" stroke-width="2.4" fill="none" stroke-dasharray="5 4"/>
+  <path d="M32 88 Q60 102 88 88" stroke="#ffd34d" stroke-width="2.4" fill="none" stroke-dasharray="5 4"/>
+  <circle cx="52" cy="52" r="4.4" fill="#ff5252" class="orn"/>
+  <circle cx="70" cy="66" r="4.4" fill="#4dc3ff" class="orn" style="animation-delay:-.7s"/>
+  <circle cx="46" cy="80" r="4.4" fill="#ffd34d" class="orn" style="animation-delay:-1.3s"/>
+  <circle cx="66" cy="94" r="4.4" fill="#ff7ad9" class="orn" style="animation-delay:-.4s"/>
+  <circle cx="56" cy="100" r="4" fill="#ff5252" class="orn" style="animation-delay:-1.8s"/>
+  <rect x="53" y="110" width="14" height="15" rx="2" fill="#7a4a21"/>
+  <rect x="38" y="125" width="44" height="10" rx="3" fill="#123f24"/>
+</svg></div>
     <div class="likewrap">
       <button id="likeBtn" class="press" aria-label="応援する">
         <svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.9-10-9.3C.4 8.6 2.3 5 5.7 5c2 0 3.4 1.1 4.3 2.4h4C15 6.1 16.4 5 18.4 5c3.4 0 5.3 3.6 3.7 6.7C19.5 16.1 12 21 12 21z" transform="scale(0.92) translate(1,0.4)"/></svg>
@@ -532,6 +584,7 @@ html.party header,html.party main,html.party #drawerWrap,html.party #dialog,html
     </div>
   </section>
 
+  <div class="xmas-gifts" aria-hidden="true"><svg class="xmas-gift" viewBox="0 0 60 58" aria-hidden="true"><rect x="8" y="24" width="44" height="30" rx="3" fill="#d42426"/><rect x="4" y="14" width="52" height="12" rx="3" fill="#d42426"/><rect x="26" y="14" width="8" height="40" fill="#ffd34d"/><circle cx="22" cy="9" r="6" fill="none" stroke="#ffd34d" stroke-width="3.4"/><circle cx="38" cy="9" r="6" fill="none" stroke="#ffd34d" stroke-width="3.4"/></svg><svg class="xmas-gift" viewBox="0 0 60 58" aria-hidden="true"><rect x="8" y="24" width="44" height="30" rx="3" fill="#1e9e4f"/><rect x="4" y="14" width="52" height="12" rx="3" fill="#1e9e4f"/><rect x="26" y="14" width="8" height="40" fill="#ffd34d"/><circle cx="22" cy="9" r="6" fill="none" stroke="#ffd34d" stroke-width="3.4"/><circle cx="38" cy="9" r="6" fill="none" stroke="#ffd34d" stroke-width="3.4"/></svg><svg class="xmas-gift" viewBox="0 0 60 58" aria-hidden="true"><rect x="8" y="24" width="44" height="30" rx="3" fill="#274690"/><rect x="4" y="14" width="52" height="12" rx="3" fill="#274690"/><rect x="26" y="14" width="8" height="40" fill="#ff7ad9"/><circle cx="22" cy="9" r="6" fill="none" stroke="#ff7ad9" stroke-width="3.4"/><circle cx="38" cy="9" r="6" fill="none" stroke="#ff7ad9" stroke-width="3.4"/></svg></div>
   <div class="ticker" aria-hidden="true"><div class="tickerIn"><span>クンクン鯖へようこそ</span><span>飯テロチャンネルあり</span><span>VCは出入り自由</span><span>夜型の人が多め</span><span>全肯定bot常駐</span><span>メンバー47人</span><span>クンクン鯖へようこそ</span><span>飯テロチャンネルあり</span><span>VCは出入り自由</span><span>夜型の人が多め</span><span>全肯定bot常駐</span><span>メンバー47人</span></div></div>
 
   <!-- ページスワイプ -->
@@ -556,6 +609,7 @@ html.party header,html.party main,html.party #drawerWrap,html.party #dialog,html
   </div>
 
   <!-- 管理者 -->
+  <div class="xmas-rope xmas-rope-foot" data-rope aria-hidden="true"></div>
   <h2 class="secTitle"><span class="secNo">02</span>管理者</h2>
   <p class="secSub fr">このサーバーのオーナーと副管理です。</p>
   <div class="ownerCard rv">
@@ -579,6 +633,7 @@ html.party header,html.party main,html.party #drawerWrap,html.party #dialog,html
   </div>
 
   <!-- メンバー紹介 -->
+  <div class="xmas-rope xmas-rope-foot" data-rope aria-hidden="true"></div>
   <h2 class="secTitle" id="membersSec"><span class="secNo">03</span>メンバー紹介</h2>
   <p class="secSub fr">#ロール表チャンネルの最新の表を、そのまま自動で反映しています。</p>
   <!--MEMBERS:START-->
@@ -720,6 +775,7 @@ html.party header,html.party main,html.party #drawerWrap,html.party #dialog,html
   </div>
   <!--MEMBERS:END-->
   <!-- bot紹介 -->
+  <div class="xmas-rope xmas-rope-foot" data-rope aria-hidden="true"></div>
   <h2 class="secTitle" id="botsSec"><span class="secNo">04</span>bot紹介</h2>
   <p class="secSub fr">サーバーで働いているbotたちです。コマンドはDiscordで「/」を押すと確認できます。</p>
 
@@ -756,6 +812,33 @@ html.party header,html.party main,html.party #drawerWrap,html.party #dialog,html
 
   <div class="xmas-rope xmas-rope-foot" data-rope aria-hidden="true"></div>
   <footer>
+    <div class="xmas-foot-trees" aria-hidden="true"><svg class="xmas-tree" viewBox="0 0 120 172" aria-hidden="true">
+  <path d="M60 2l3.4 7.4 8.1.7-6.1 5.4 1.8 7.9L60 19l-7.2 4.4 1.8-7.9-6.1-5.4 8.1-.7z" fill="#ffd34d" class="orn"/>
+  <polygon points="60,16 80,46 64,46 88,76 70,76 94,110 26,110 50,76 32,76 56,46 40,46" fill="#1e9e4f"/>
+  <polygon points="60,16 80,46 64,46 88,76 70,76 94,110 60,110" fill="#177a3c" opacity=".55"/>
+  <path d="M38 58 Q60 70 82 58" stroke="#ffd34d" stroke-width="2.4" fill="none" stroke-dasharray="5 4"/>
+  <path d="M32 88 Q60 102 88 88" stroke="#ffd34d" stroke-width="2.4" fill="none" stroke-dasharray="5 4"/>
+  <circle cx="52" cy="52" r="4.4" fill="#ff5252" class="orn"/>
+  <circle cx="70" cy="66" r="4.4" fill="#4dc3ff" class="orn" style="animation-delay:-.7s"/>
+  <circle cx="46" cy="80" r="4.4" fill="#ffd34d" class="orn" style="animation-delay:-1.3s"/>
+  <circle cx="66" cy="94" r="4.4" fill="#ff7ad9" class="orn" style="animation-delay:-.4s"/>
+  <circle cx="56" cy="100" r="4" fill="#ff5252" class="orn" style="animation-delay:-1.8s"/>
+  <rect x="53" y="110" width="14" height="15" rx="2" fill="#7a4a21"/>
+  <rect x="38" y="125" width="44" height="10" rx="3" fill="#123f24"/>
+</svg><svg class="xmas-tree" viewBox="0 0 120 172" aria-hidden="true">
+  <path d="M60 2l3.4 7.4 8.1.7-6.1 5.4 1.8 7.9L60 19l-7.2 4.4 1.8-7.9-6.1-5.4 8.1-.7z" fill="#ffd34d" class="orn"/>
+  <polygon points="60,16 80,46 64,46 88,76 70,76 94,110 26,110 50,76 32,76 56,46 40,46" fill="#1e9e4f"/>
+  <polygon points="60,16 80,46 64,46 88,76 70,76 94,110 60,110" fill="#177a3c" opacity=".55"/>
+  <path d="M38 58 Q60 70 82 58" stroke="#ffd34d" stroke-width="2.4" fill="none" stroke-dasharray="5 4"/>
+  <path d="M32 88 Q60 102 88 88" stroke="#ffd34d" stroke-width="2.4" fill="none" stroke-dasharray="5 4"/>
+  <circle cx="52" cy="52" r="4.4" fill="#ff5252" class="orn"/>
+  <circle cx="70" cy="66" r="4.4" fill="#4dc3ff" class="orn" style="animation-delay:-.7s"/>
+  <circle cx="46" cy="80" r="4.4" fill="#ffd34d" class="orn" style="animation-delay:-1.3s"/>
+  <circle cx="66" cy="94" r="4.4" fill="#ff7ad9" class="orn" style="animation-delay:-.4s"/>
+  <circle cx="56" cy="100" r="4" fill="#ff5252" class="orn" style="animation-delay:-1.8s"/>
+  <rect x="53" y="110" width="14" height="15" rx="2" fill="#7a4a21"/>
+  <rect x="38" y="125" width="44" height="10" rx="3" fill="#123f24"/>
+</svg></div>
     クンクン鯖 紹介サイト<br>
     このクンクン鯖紹介サイトは公式サイトです<br>
     サーバー情報は 2026/12/02 時点のものです。
@@ -1290,6 +1373,67 @@ renderLike();
       requestAnimationFrame(tick);
     }
     requestAnimationFrame(tick);
+  }
+})();
+</script>
+
+<canvas id="xmasSnow2" aria-hidden="true"></canvas>
+
+<script>
+/* ===== v18: クリスマス増量（アイコンの光リング・カウントダウン・大粒の雪） ===== */
+(function(){
+  'use strict';
+  var ring = document.getElementById('xmasRing');
+  if (ring) {
+    var cols = ['#ff5252','#ffd34d','#3ddc74','#4dc3ff','#ff7ad9'];
+    for (var i = 0; i < 14; i++) {
+      var a = (i / 14) * Math.PI * 2;
+      var dot = document.createElement('i');
+      dot.style.left = (50 + Math.cos(a) * 50) + '%';
+      dot.style.top = (50 + Math.sin(a) * 50) + '%';
+      dot.style.background = cols[i % cols.length];
+      dot.style.boxShadow = '0 0 9px 2px ' + cols[i % cols.length];
+      dot.style.animation = 'xtw ' + (1.8 + Math.random()) + 's ease-in-out ' + (-Math.random() * 2) + 's infinite';
+      ring.appendChild(dot);
+    }
+  }
+  var cnt = document.getElementById('xmasCount');
+  if (cnt) {
+    var now = new Date();
+    var target = new Date(now.getFullYear(), 11, 25);
+    if (now > new Date(now.getFullYear(), 11, 26)) target = new Date(now.getFullYear() + 1, 11, 25);
+    var days = Math.ceil((target - new Date(now.getFullYear(), now.getMonth(), now.getDate())) / 86400000);
+    cnt.textContent = days <= 0 ? '今日はクリスマス' : 'クリスマスまで あと ' + days + ' 日';
+  }
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var cv = document.getElementById('xmasSnow2');
+    if (cv) {
+      var cx = cv.getContext('2d'), fl = [], W = 0, H = 0;
+      function size(){
+        W = cv.width = innerWidth; H = cv.height = innerHeight;
+        fl = [];
+        for (var i = 0; i < 26; i++) fl.push({ x: Math.random() * W, y: Math.random() * H, r: 3 + Math.random() * 3.4, s: 0.5 + Math.random() * 0.6, ph: Math.random() * 6.28 });
+      }
+      size(); addEventListener('resize', size);
+      var run = true;
+      document.addEventListener('visibilitychange', function(){ run = !document.hidden; if (run) requestAnimationFrame(tick); });
+      function tick(){
+        if (!run) return;
+        cx.clearRect(0, 0, W, H);
+        for (var i = 0; i < fl.length; i++) {
+          var f = fl[i];
+          f.y += f.s; f.ph += 0.01; f.x += Math.sin(f.ph) * 0.5;
+          if (f.y > H + 8) { f.y = -8; f.x = Math.random() * W; }
+          cx.beginPath();
+          cx.shadowColor = 'rgba(255,255,255,.9)'; cx.shadowBlur = 8;
+          cx.fillStyle = 'rgba(255,255,255,.75)';
+          cx.arc(f.x, f.y, f.r, 0, 6.29); cx.fill();
+        }
+        cx.shadowBlur = 0;
+        requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    }
   }
 })();
 </script>
